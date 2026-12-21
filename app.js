@@ -1,0 +1,31 @@
+'use strict';
+(() => {
+  const slides = [
+    { image:'plant', alt:'Nexuus cement silos and batching plant', title:'Concrete for<br>what comes <em>next.</em>', desc:'Ready-mix concrete for the spaces we build, the infrastructure we rely on, and the foundations that shape tomorrow.', label:'NEXUUS BATCHING PLANT' },
+    { image:'silos', alt:'Close-up of Nexuus cement storage silos', title:'Strength starts<br>at the <em>source.</em>', desc:'Explore the cement storage and batching infrastructure at our plant.', label:'CEMENT SILO INFRASTRUCTURE' },
+    { image:'materials', alt:'Nexuus material gala with aggregate bays', title:'Every material<br><em>matters.</em>', desc:'Dedicated material bays for sand and graded aggregates support the concrete production process.', label:'MATERIAL GALA' },
+    { image:'weighbridge', alt:'Nexuus on-site weighbridge', title:'Built for<br><em>the process.</em>', desc:'On-site weighing infrastructure supports material handling and dispatch planning.', label:'WEIGHBRIDGE FACILITY' }
+  ];
+  const images = document.querySelectorAll('img');
+  const hero = document.querySelector('.hero');
+  const image = document.getElementById('hero-img');
+  const title = document.getElementById('hero-title');
+  const desc = document.getElementById('hero-desc');
+  const dots = document.getElementById('dots');
+  const pause = document.getElementById('pause');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const assetMap = window.NEXUUS_ASSETS || {};
+  const path = name => assetMap[name] || `assets/${name}.webp`;
+  let current = 0, timer = null, paused = reduced.matches, hovered = false, focused = false;
+  const dotButtons = slides.map((slide,i) => { const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',`Show ${slide.label.toLowerCase()}`); b.addEventListener('click',()=>{show(i);restart();}); dots.append(b); return b; });
+  function show(index) { current=(index+slides.length)%slides.length; const s=slides[current]; image.src=path(s.image); image.alt=s.alt; title.innerHTML=s.title; desc.textContent=s.desc; document.getElementById('slide-num').textContent=String(current+1).padStart(2,'0'); document.getElementById('slide-label').textContent=s.label; dotButtons.forEach((b,i)=>b.setAttribute('aria-current',String(i===current))); }
+  function restart() { if(timer)clearInterval(timer);timer=null; if(!paused&&!hovered&&!focused&&!document.hidden)timer=setInterval(()=>show(current+1),6500); }
+  function syncPause(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');pause.title=paused?'Play slideshow':'Pause slideshow';restart();}
+  document.querySelectorAll('[data-hero]').forEach(b=>b.addEventListener('click',()=>{show(current+(b.dataset.hero==='next'?1:-1));restart();}));
+  pause.addEventListener('click',()=>{paused=!paused;syncPause();});hero.addEventListener('mouseenter',()=>{hovered=true;restart();});hero.addEventListener('mouseleave',()=>{hovered=false;restart();});hero.addEventListener('focusin',()=>{focused=true;restart();});hero.addEventListener('focusout',e=>{if(!hero.contains(e.relatedTarget)){focused=false;restart();}});document.addEventListener('visibilitychange',restart);reduced.addEventListener('change',e=>{paused=e.matches;syncPause();});show(0);syncPause();
+  const menu=document.getElementById('menu-toggle'),nav=document.getElementById('nav');
+  function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰';}
+  menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰';});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus();}});
+  const track=document.getElementById('sector-track');document.querySelectorAll('[data-sector]').forEach(b=>b.addEventListener('click',()=>{const dx=track.clientWidth*.75, end=track.scrollWidth-track.clientWidth;const target=b.dataset.sector==='next'?(track.scrollLeft>=end-5?0:Math.min(end,track.scrollLeft+dx)):(track.scrollLeft<=5?end:Math.max(0,track.scrollLeft-dx));track.scrollTo({left:target,behavior:reduced.matches?'instant':'smooth'});}));
+  const form=document.getElementById('enquiry');form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const values=new FormData(form);const get=k=>String(values.get(k)||'').trim();const phone=get('phone');if(phone.replace(/\D/g,'').length<10){document.getElementById('form-status').textContent='Please enter a valid contact number.';form.elements.phone.focus();return;}const lines=['Hello Nexuus, I would like to make an enquiry.',`Name: ${get('name')}`,`Phone: ${phone}`,`Purpose: ${get('purpose')}`];if(get('email'))lines.push(`Email: ${get('email')}`);if(get('quantity'))lines.push(`Quantity: ${get('quantity')} m³`);if(get('site'))lines.push(`Site: ${get('site')}`);lines.push(`Requirements: ${get('message')}`);const url=`https://wa.me/918669340309?text=${encodeURIComponent(lines.join('\n'))}`;document.getElementById('form-status').textContent='Your message is ready. Review it in WhatsApp before sending.';window.open(url,'_blank','noopener,noreferrer');});
+})();
