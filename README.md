@@ -1,10 +1,12 @@
 # Nexuusinfra
-Static corporate website: semantic HTML5, responsive CSS, JavaScript and optimized WebP photographs.
 
-## Local preview
-Run `python3 -m http.server 8080` from the project directory and open http://localhost:8080.
+Responsive multi-page corporate website; semantic HTML5, CSS and dependency-free JavaScript.
+Run `python3 -m http.server 8080` from the site root for local preview.
 
-## Deployment
-Cloudflare Pages, main branch, no build step, output directory root. Custom domain: nexuusinfra.com.
-
-The quotation form prepares a WhatsApp message locally. It does not store personal data. Project and sector labels are application categories rather than confirmed client or project claims. The official TrackMyRMC logo and confirmed client logos may be substituted in a future revision. Confirm any business data before adding further claims.
+## Content and deployment
+Cloudflare Pages root directory; no build step. Domain https://nexuusinfra.com.
+Home retains the original plant carousel and sector scroller. Secondary pages: About, Our Business, Projects, Pump Rental, Insights, Careers, Contact.
+Plant photos and pump reference photo are supplied by the site owner; TrackMyRMC icon is the official asset from goldetech1208/Track-My-RMC, frontend/assets/images/play-store-icon-512.png.
+Project sectors and grade examples are illustrative, not confirmed contracts or product inventory. Pump model/availability must be confirmed on enquiry.
+All 5 requested departmental addresses are published as mailto links. Hosting and mailbox activation are separate; check mail delivery before advertising externally.
+Forms run locally and open WhatsApp; no website data storage. The theoretical rectangular volume estimator is for planning only.
