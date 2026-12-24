@@ -53,3 +53,46 @@
     });
   }
 })();
+
+document.querySelectorAll('.plant-photos, #commercial-brands').forEach(rail => {
+  const brands = rail.id === 'commercial-brands';
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const bar = document.createElement('div');
+  bar.className = 'gallery-tools';
+  bar.setAttribute('role','group');
+  bar.setAttribute('aria-label', brands ? 'Brand carousel' : 'Plant carousel');
+  bar.innerHTML = '<button type="button" aria-label="Previous slide">←</button><button type="button"></button><button type="button" aria-label="Next slide">→</button>';
+  rail.after(bar);
+  rail.classList.add('gallery-rail');
+  const [prev, toggle, next] = bar.children;
+  let paused = motion.matches, hovering = false, visible = true, timer;
+  function move(direction) {
+    const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+    if (!step) return;
+    const last = Math.round((rail.scrollWidth - rail.clientWidth) / step);
+    const current = Math.round(rail.scrollLeft / step);
+    const target = (current + direction + last + 1) % (last + 1);
+    rail.scrollTo({left: target * step, behavior: motion.matches || Math.abs(target-current)>1 ? 'instant' : 'smooth'});
+  }
+  function schedule() {
+    clearInterval(timer);
+    const label = paused ? 'Play' : 'Pause';
+    if (toggle.textContent !== label) toggle.textContent = label;
+    if (!paused && !hovering && visible && !document.hidden)
+      timer = setInterval(() => move(1), brands ? 3200 : 4800);
+  }
+  prev.onclick = () => { move(-1); schedule(); };
+  next.onclick = () => { move(1); schedule(); };
+  toggle.onclick = () => { paused = !paused; schedule(); };
+  rail.addEventListener('pointerenter', e => { hovering = e.pointerType === 'mouse'; schedule(); });
+  rail.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+  rail.addEventListener('focusin', () => { paused = true; schedule(); });
+  rail.addEventListener('scroll', schedule, {passive:true});
+  document.addEventListener('visibilitychange', schedule);
+  motion.addEventListener('change', () => { paused = motion.matches; schedule(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(rail);
+  }
+  schedule();
+});
+
