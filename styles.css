@@ -32,3 +32,13 @@
 .plant-photos img[src$="dg-set.jpg"]{object-position:57% 50%}
 .plant-photos figcaption{padding:14px 18px;font-weight:700;line-height:1.4}
 @media(max-width:760px){.plant-photos{grid-template-columns:1fr;gap:16px}.plant-photos img{aspect-ratio:4/3}}
+
+#commercial-brands{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:1.32fr .78fr 1fr 1fr 1fr;gap:12px}
+#commercial-brands li{display:grid;place-items:center;background:white;border:1px solid var(--border);border-radius:10px;padding:12px;min-width:0}
+#commercial-brands img{width:100%;height:clamp(80px,8vw,108px);object-fit:contain}
+@media(max-width:900px){
+ #commercial-brands{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #commercial-brands li:first-child{grid-column:1/-1}
+ #commercial-brands img{height:76px;max-width:320px}
+}
+
