@@ -51,3 +51,6 @@
 @media(max-width:900px){.plant-photos{--visible:2}#commercial-brands{--visible:3}}
 @media(max-width:640px){.plant-photos{--visible:1}#commercial-brands{--visible:2}#commercial-brands li{padding:9px}#commercial-brands img{height:82px}}
 
+
+/* Keep booking accessible when the compact mobile header hides the CTA. */
+.nav-wrap nav .booking-nav-mobile{display:none}@media(max-width:560px){.nav-wrap nav .booking-nav-mobile{display:block;color:var(--red);font-weight:800}}
